@@ -1,3 +1,4 @@
+import { withUtms } from "../lib/utm";
 import { motion, useInView, useReducedMotion } from "framer-motion";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { url } from "../lib/paths";
@@ -32,7 +33,7 @@ export function Logo({ tone = "ink", eager = false }: { tone?: "ink" | "cream"; 
 /** Where every "Start free trial" goes: the checkout page, in a new tab. */
 export const CHECKOUT = url("/checkout");
 export function openTrial() {
-  window.open(CHECKOUT, "_blank", "noopener");
+  window.open(withUtms(CHECKOUT), "_blank", "noopener");
 }
 
 /**

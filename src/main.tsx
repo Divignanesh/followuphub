@@ -4,6 +4,7 @@ import App, { normalisePath } from "./App";
 import "./index.css";
 import { initSectionLinks } from "./lib/sectionLinks";
 import { initAnalytics } from "./lib/analytics";
+import { initUtms } from "./lib/utm";
 
 const container = document.getElementById("root")!;
 const app = (
@@ -21,5 +22,6 @@ if (container.firstElementChild) {
   createRoot(container).render(app);
 }
 
+initUtms();
 initSectionLinks();
 initAnalytics();

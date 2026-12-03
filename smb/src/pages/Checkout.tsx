@@ -4,6 +4,7 @@ import { Logo } from "../components/ui";
 import { PLAN, TRIAL_DAYS } from "../lib/content";
 import { FORM, loadEmbedScript } from "../lib/form";
 import { track } from "../lib/analytics";
+import { UTM_KEY } from "../lib/utm";
 
 /** Show the page after this long even if the form never reports that it loaded (slow network, blocked script). */
 const LOAD_TIMEOUT_MS = 8_000;
@@ -15,7 +16,14 @@ const FORM_LOADED = "fuh-form-loaded";
  * Runs as the HTML is parsed, right after the iframe, so the form's load is
  * caught even if it finishes before React has hydrated the page.
  */
-const FORM_LOAD_SCRIPT = `(function(){var f=document.getElementById("inline-${FORM.id}");if(!f)return;f.addEventListener("load",function(){window.__fuhFormLoaded=1;window.dispatchEvent(new Event("${FORM_LOADED}"));});})();`;
+/**
+ * Passes the visitor's campaign tags (see lib/utm.ts) to the form, so the new
+ * contact in FollowUpHub carries its source. Tags from this page's URL first,
+ * else the ones saved on the landing page. Runs at parse time, so the form
+ * switches to the tagged address before it has got far loading.
+ */
+const FORM_UTM_SCRIPT = `try{var re=/^(utm_[a-z]+|gclid|gbraid|wbraid|fbclid|msclkid)$/,q=new URLSearchParams(),add=function(s){new URLSearchParams(s).forEach(function(v,k){if(re.test(k)&&v)q.set(k,v)})};add(location.search);if(!q.toString()){var s=JSON.parse(localStorage.getItem("${UTM_KEY}")||"null");if(s&&Date.now()-s.t<2592e6)add(s.q)}if(q.toString())f.src=f.src+(f.src.indexOf("?")<0?"?":"&")+q}catch(e){}`;
+const FORM_LOAD_SCRIPT = `(function(){var f=document.getElementById("inline-${FORM.id}");if(!f)return;f.addEventListener("load",function(){window.__fuhFormLoaded=1;window.dispatchEvent(new Event("${FORM_LOADED}"));});${FORM_UTM_SCRIPT}})();`;
 
 /**
  * The signup page every "Start free trial" button opens in a new tab.

@@ -113,6 +113,12 @@
     mask-image: radial-gradient(ellipse 75% 70% at 50% 45%, black 30%, transparent 85%);
   }
 
+  /* Checkout form: form_embed.js hides the iframe (invisible, parked at
+     left:-9999px) until a size message comes back from the form, which can be
+     slow or never come. Keep it visible and in the card; the page's own
+     loader covers it until the form has loaded. */
+  .checkout-frame { position: relative !important; left: auto !important; visibility: visible !important; opacity: 1 !important; pointer-events: auto !important; }
+
   .no-scrollbar { scrollbar-width: none; }
   .no-scrollbar::-webkit-scrollbar { display: none; }
 

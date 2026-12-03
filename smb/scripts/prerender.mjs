@@ -25,7 +25,7 @@ for (const route of ROUTES) {
 const today = new Date().toISOString().slice(0, 10);
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${ROUTES.map(
+${ROUTES.filter((r) => !r.noindex).map(
   (r) => `  <url>
     <loc>${r.canonical}</loc>
     <lastmod>${today}</lastmod>
@@ -36,4 +36,4 @@ ${ROUTES.map(
 </urlset>
 `;
 writeFileSync(resolve(dist, "sitemap.xml"), sitemap, "utf8");
-console.log(`  wrote        sitemap.xml (${ROUTES.length} URLs)`);
+console.log(`  wrote        sitemap.xml (${ROUTES.filter((r) => !r.noindex).length} URLs)`);

@@ -96,15 +96,15 @@ export function Pricing() {
                       </h3>
                     </div>
                     {plan.setupNote && (
-                      <span className="-mt-1 shrink-0 rounded-lg border border-teal/25 bg-mist px-3 py-1.5 text-right">
-                        <span className="flex items-center justify-end gap-1.5">
+                      <span className="-mt-1 max-w-[15rem] shrink-0 rounded-lg border border-teal/25 bg-mist px-3 py-1.5 text-left">
+                        <span className="flex items-center justify-start gap-1.5">
                           <BadgeCheck className="size-4 shrink-0 text-teal" strokeWidth={2.4} aria-hidden="true" />
                           <span className="text-[12.5px] font-extrabold leading-tight text-teal">
                             {plan.setupNote}
                           </span>
                         </span>
                         {plan.setupDetail && (
-                          <span className="block text-[10.5px] leading-tight text-ink-soft">
+                          <span className="mt-1 block text-[10.5px] leading-snug text-ink-soft">
                             {plan.setupDetail}
                           </span>
                         )}

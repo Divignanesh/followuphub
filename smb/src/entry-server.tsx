@@ -90,6 +90,8 @@ export type RouteMeta = {
   /** Sitemap hints. */
   priority: string;
   changefreq: string;
+  /** Kept out of search results and the sitemap. */
+  noindex?: boolean;
 };
 
 const GUIDE_URL = `${SITE.url}/best-crm-for-small-business`;
@@ -131,6 +133,17 @@ export const ROUTES: RouteMeta[] = [
       ]),
     };
   }),
+  {
+    path: "/checkout",
+    out: "checkout/index.html",
+    title: "Checkout | FollowUpHub for Small Business",
+    description: "Start your FollowUpHub free trial. No contract, cancel any time.",
+    canonical: `${SITE.url}/checkout`,
+    schema: JSON.stringify({ "@context": "https://schema.org", "@type": "WebPage", name: "Checkout", url: `${SITE.url}/checkout` }),
+    priority: "0.1",
+    changefreq: "yearly",
+    noindex: true,
+  },
 ];
 
 export function renderHead(r: RouteMeta = ROUTES[0]): string {
@@ -138,6 +151,8 @@ export function renderHead(r: RouteMeta = ROUTES[0]): string {
     `<title>${esc(r.title)}</title>`,
     `<meta name="description" content="${esc(r.description)}" />`,
     `<link rel="canonical" href="${r.canonical}" />`,
+    ...(r.noindex ? [`<meta name="robots" content="noindex" />`] : []),
+    ...(r.path === "/checkout" ? [`<link rel="preconnect" href="https://api.followuphub.ai" crossorigin />`] : []),
     `<meta property="og:type" content="website" />`,
     `<meta property="og:locale" content="en_US" />`,
     `<meta property="og:title" content="${esc(r.title)}" />`,

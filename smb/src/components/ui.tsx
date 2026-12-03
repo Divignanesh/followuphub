@@ -29,16 +29,15 @@ export function Logo({ tone = "ink", eager = false }: { tone?: "ink" | "cream"; 
   );
 }
 
-/** Opens the trial form from anywhere on the page (see TrialPopup). */
-export const OPEN_TRIAL = "fuh:open-trial";
-export function openTrial(founder = true) {
-  window.dispatchEvent(new CustomEvent(OPEN_TRIAL, { detail: { founder } }));
+/** Where every "Start free trial" goes: the checkout page, in a new tab. */
+export const CHECKOUT = url("/checkout");
+export function openTrial() {
+  window.open(CHECKOUT, "_blank", "noopener");
 }
 
 /**
  * The page's one call to action is "Start free trial". With `trial` set the
- * button opens the trial form; without JS it falls back to the pricing
- * section. Square-ish 12px corners, as on the reference, not pills.
+ * button opens the checkout page in a new tab. Square-ish 12px corners, as on the reference, not pills.
  */
 export function PillCta({
   href,
@@ -61,12 +60,11 @@ export function PillCta({
     light: "bg-white text-ink hover:bg-brand-tint shadow-card",
     dark: "bg-ink text-white hover:bg-brand-deep shadow-float",
   }[tone];
-  const to = trial ? "#pricing" : (href ?? "#pricing");
+  const to = trial ? CHECKOUT : (href ?? "#pricing");
   return (
     <motion.a
       href={to}
-      {...external(to)}
-      onClick={trial ? (e) => { e.preventDefault(); openTrial(); } : undefined}
+      {...(trial ? { target: "_blank", rel: "noopener" } : external(to))}
       whileTap={{ scale: 0.98 }}
       className={cx(
         "inline-flex items-center justify-center whitespace-nowrap rounded-xl font-medium tracking-[-0.01em] transition-colors duration-200",

@@ -22,9 +22,9 @@ const links = [
 export function Nav({ home = true }: { home?: boolean }) {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(home ? "top" : "");
-  // Off the home page the sections live on "/", and there is no trial form to open.
+  // Off the home page the sections live on "/". "Start free trial" opens the checkout page everywhere.
   const to = (id: string) => (home ? `#${id}` : url(id === "top" ? "/" : `/#${id}`));
-  const cta = home ? { trial: true } : { href: url("/#pricing") };
+  const cta = { trial: true };
   const [scrolled, setScrolled] = useState(false);
 
   // A hairline under the bar once the page has moved (sentinel, not a scroll listener).

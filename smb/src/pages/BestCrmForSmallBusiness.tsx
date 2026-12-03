@@ -216,7 +216,7 @@ export function BestCrmForSmallBusiness() {
 
       <CompareLinks />
       <FAQ faqs={CRM_FAQS} heading="Common questions about small business CRMs" />
-      <FinalCTA href={url("/#pricing")} />
+      <FinalCTA />
     </article>
   );
 }

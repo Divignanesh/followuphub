@@ -73,7 +73,7 @@ export function HeaderCtas() {
   return (
     <div className="mt-8">
       <div className="flex flex-col gap-3 sm:flex-row">
-        <PillCta href={url("/#pricing")}>
+        <PillCta trial>
           Start {TRIAL_DAYS}-day free trial <ArrowRight aria-hidden="true" className="ml-2 size-4" />
         </PillCta>
         <PillCta href={url("/#all-in-one")} tone="outline">See everything included</PillCta>
@@ -202,7 +202,7 @@ export function CompareCrm({ competitor: c }: { competitor: Competitor }) {
       <CompareTable c={c} />
       <FAQ faqs={c.faqs} heading={`FollowUpHub vs ${c.name}: common questions`} />
       <CompareLinks exclude={c.slug} />
-      <FinalCTA href={url("/#pricing")} />
+      <FinalCTA />
     </article>
   );
 }

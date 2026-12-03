@@ -3,8 +3,8 @@ import { BackToTop } from "./components/BackToTop";
 import { Nav } from "./components/Nav";
 import { SocialProof } from "./components/SocialProof";
 import { TrialBar } from "./components/TrialBar";
-import { TrialPopup } from "./components/TrialPopup";
 import { BestCrmForSmallBusiness } from "./pages/BestCrmForSmallBusiness";
+import { Checkout } from "./pages/Checkout";
 import { CompareCrm } from "./pages/CompareCrm";
 import { FAQ, FinalCTA, Footer } from "./sections/Closing";
 import { FeatureRows } from "./sections/FeatureRows";
@@ -17,7 +17,7 @@ import { Testimonials } from "./sections/Testimonials";
 import { COMPARE_PATHS, competitorForPath } from "./lib/competitors";
 import { stripBase } from "./lib/paths";
 
-export const ROUTE_PATHS = ["/", "/best-crm-for-small-business", ...COMPARE_PATHS] as const;
+export const ROUTE_PATHS = ["/", "/best-crm-for-small-business", ...COMPARE_PATHS, "/checkout"] as const;
 export type RoutePath = (typeof ROUTE_PATHS)[number];
 
 /** The /small-business folder and trailing slashes are dropped; anything unknown renders the home page. */
@@ -28,6 +28,8 @@ export function normalisePath(pathname: string): RoutePath {
 
 /** White base, no frame: colour lives only inside panels. */
 export default function App({ path = "/" }: { path?: RoutePath }) {
+  // The checkout page stands alone: just the logo and the signup form.
+  if (path === "/checkout") return <MotionConfig reducedMotion="user"><Checkout /></MotionConfig>;
   const home = path === "/";
   const competitor = competitorForPath(path);
   return (
@@ -63,7 +65,6 @@ export default function App({ path = "/" }: { path?: RoutePath }) {
         <>
           <TrialBar />
           <SocialProof />
-          <TrialPopup />
         </>
       )}
     </MotionConfig>

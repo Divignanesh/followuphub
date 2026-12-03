@@ -230,20 +230,33 @@ export function Pricing() {
                 <FounderToggle on={founder} onChange={(v) => { setTouched(true); claim(v); }} />
               </div>
 
-              <TrialButton founder={founder} className="mt-6 w-full">
+              <TrialButton className="mt-6 w-full">
                 {founder ? "Claim founder’s plan" : "Start free trial"}
               </TrialButton>
               <p className="mt-3 text-center text-[13px] text-ink-soft">{TRIAL_DAYS} days free, then ${price}/month. Cancel any time.</p>
 
-              <div className="-mx-5 mt-6 flex items-start gap-3 border-t border-line bg-soft px-5 py-4 sm:-mx-7 sm:px-7">
-                <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-page text-brand ring-1 ring-inset ring-line"><Wrench aria-hidden="true" className="size-4" /></span>
-                <p className="text-[13.5px] leading-snug">
-                  <span className="flex flex-wrap items-center gap-2 font-semibold">
-                    Done-for-you setup: ${PLAN.setupFee} one time
-                    <span className="rounded-md bg-page px-1.5 py-0.5 text-[11.5px] font-semibold text-brand ring-1 ring-inset ring-line">Optional</span>
-                  </span>
-                  <span className="block text-ink-soft">We set everything up for you, so you start hands-free from day one.</span>
-                </p>
+              {/* Two ways to start, same plan: set it up yourself, or pay the one-time setup and we do it. */}
+              <div className="-mx-5 mt-6 grid gap-3 border-t border-line bg-soft px-5 py-4 sm:-mx-7 sm:px-7">
+                <div className="flex items-start gap-3">
+                  <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-page text-brand ring-1 ring-inset ring-line"><Check aria-hidden="true" className="size-4" strokeWidth={2.5} /></span>
+                  <p className="text-[13.5px] leading-snug">
+                    <span className="flex flex-wrap items-center gap-2 font-semibold">
+                      Do it yourself
+                      <span className="rounded-md bg-page px-1.5 py-0.5 text-[11.5px] font-semibold text-brand ring-1 ring-inset ring-line">Included</span>
+                    </span>
+                    <span className="block text-ink-soft">Set everything up at your own pace, with guides and support.</span>
+                  </p>
+                </div>
+                <div className="flex items-start gap-3">
+                  <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-page text-brand ring-1 ring-inset ring-line"><Wrench aria-hidden="true" className="size-4" /></span>
+                  <p className="text-[13.5px] leading-snug">
+                    <span className="flex flex-wrap items-center gap-2 font-semibold">
+                      Done for you
+                      <span className="rounded-md bg-page px-1.5 py-0.5 text-[11.5px] font-semibold text-brand ring-1 ring-inset ring-line">${PLAN.setupFee} one time</span>
+                    </span>
+                    <span className="block text-ink-soft">We set everything up for you, so you start hands-free from day one.</span>
+                  </p>
+                </div>
               </div>
             </div>
 

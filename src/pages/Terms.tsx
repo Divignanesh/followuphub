@@ -96,6 +96,7 @@ export function Terms() {
           items={[
             ["Basic", "$49.99 CAD per month, or $499.90 CAD per year."],
             ["Advanced", "$49.99 CAD per month, or $499.90 CAD per year, plus a one-time setup fee of $299 CAD."],
+            ["Small business", "$39.99 CAD per month, or $29.99 CAD per month on the founder's plan for as long as the subscription stays active. An optional one-time setup fee of $99.99 CAD."],
           ]}
         />
         <p>

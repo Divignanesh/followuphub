@@ -69,3 +69,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://www.followuphub.ai/sitemap.xml
+Sitemap: https://www.followuphub.ai/small-business/sitemap.xml

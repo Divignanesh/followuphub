@@ -34,6 +34,7 @@ const groups = [
     title: "Company",
     links: [
       { label: "Questions", href: "/#faq" },
+      { label: "For small businesses", href: "/small-business" },
       { label: "Book a demo", href: SITE.demo },
       { label: "Log in", href: SITE.app },
       { label: "Support", href: `mailto:${SITE.email}` },

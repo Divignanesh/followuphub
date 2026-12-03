@@ -5,7 +5,7 @@
     "dev": "vite",
     "build:client": "vite build --outDir dist",
     "build:ssr": "vite build --ssr src/entry-server.tsx --outDir dist-ssr",
-    "build": "npm run build:client && npm run build:ssr && node scripts/prerender.mjs",
+    "build": "npm run build:client && npm run build:ssr && node scripts/prerender.mjs && node scripts/build-smb.mjs",
     "preview": "vite preview --outDir dist",
     "typecheck": "tsc --noEmit"
   },

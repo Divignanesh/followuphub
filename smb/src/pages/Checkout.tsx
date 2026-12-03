@@ -3,6 +3,7 @@ import { Check } from "lucide-react";
 import { Logo } from "../components/ui";
 import { PLAN, TRIAL_DAYS } from "../lib/content";
 import { FORM, loadEmbedScript } from "../lib/form";
+import { track } from "../lib/analytics";
 
 /** Show the page after this long even if the form never reports that it loaded (slow network, blocked script). */
 const LOAD_TIMEOUT_MS = 8_000;
@@ -34,6 +35,11 @@ export function Checkout() {
   const [formReady, setFormReady] = useState(false);
   const [timedOut, setTimedOut] = useState(false);
   const ready = (pageReady && formReady) || timedOut;
+
+  // How long people wait for the form, and how often it never loads.
+  useEffect(() => {
+    if (ready) track("checkout_form_loaded", { seconds: Math.round(performance.now() / 100) / 10, timed_out: !formReady });
+  }, [ready]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     // Fonts only, not the window load event: that one also waits for the form's own payment widgets.

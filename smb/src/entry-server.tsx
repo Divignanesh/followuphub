@@ -51,7 +51,8 @@ const schema = {
 
 const homeSchema = JSON.stringify(schema).replace(/</g, "\\u003c");
 
-const OG_IMAGE = `${SITE.main}/images/og-image.jpg`;
+// A 1200x630 screenshot of the small business hero, separate from the real estate one.
+const OG_IMAGE = `${SITE.main}/small-business/images/og-small-business.jpg`;
 const ld = (nodes: object[]) =>
   JSON.stringify({ "@context": "https://schema.org", "@graph": nodes }).replace(/</g, "\\u003c");
 const faqSchema = (faqs: readonly Faq[]) => ({
@@ -159,7 +160,11 @@ export function renderHead(r: RouteMeta = ROUTES[0]): string {
     `<meta property="og:description" content="${esc(r.description)}" />`,
     `<meta property="og:url" content="${r.canonical}" />`,
     `<meta property="og:image" content="${OG_IMAGE}" />`,
+    `<meta property="og:image:width" content="1200" />`,
+    `<meta property="og:image:height" content="630" />`,
+    `<meta property="og:image:alt" content="FollowUpHub, the AI front desk for small businesses" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
+    `<meta name="twitter:image" content="${OG_IMAGE}" />`,
     `<script type="application/ld+json">${r.schema}</script>`,
   ].join("\n    ");
 }

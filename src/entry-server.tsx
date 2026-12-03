@@ -31,9 +31,8 @@ export type RouteMeta = {
   noindex?: boolean;
 };
 
-// 1200x630 is the size every social platform crops to; serving it directly
-// avoids their lossy re-crop of the taller hero photograph.
-const OG_IMAGE = `${SITE.domain}/images/og-image.jpg`;
+// A 1200x630 screenshot of the home hero, the size every social platform crops to.
+const OG_IMAGE = `${SITE.domain}/images/og-real-estate.jpg`;
 const OG_W = "1200";
 const OG_H = "630";
 
